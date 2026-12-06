@@ -35,7 +35,7 @@ concurrency:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04   # pinned: ubuntu-latest == ubuntu-26.04 as of 2026-12 (no external actions by policy, so the runner label is the only floating CI input here)
     timeout-minutes: 5
     steps:
       # On pull_request, GITHUB_REF is refs/pull/<n>/merge (the merge ref the
@@ -55,9 +55,9 @@ jobs:
             fetch -q --depth 1 origin "$GITHUB_REF"
           git checkout -q FETCH_HEAD
 
-      # No setup-node: Node is preinstalled on ubuntu-latest and the suites
-      # are stdlib-only (no package.json — see B2: no .py files), so the
-      # preinstalled version is sufficient by construction.
+      # No setup-node: Node ships preinstalled on the pinned image and the
+      # suites are stdlib-only (no package.json — see B2: no .py files), so
+      # the preinstalled version is sufficient by construction.
       - name: records.js — the DECISIONS.md citation space
         run: node test/records.js
 
