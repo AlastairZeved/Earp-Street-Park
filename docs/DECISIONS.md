@@ -1161,3 +1161,11 @@ We raised $43 from the Park Party Palooza and mulched all 4 planters! That's eno
 **The record.** `#panel-week` gains one `.entry` above the 9/25/2026 entry (the sheet lists newest first): an `.entry-date` reading `10/17/2026` and one `<p>` carrying the owner's sentence verbatim, straight apostrophes included. The entry joins the existing entry species — no new class, rule, token, or hex — so `test/tokens.js` needs no assertion rewrite and `docs/UIUX.md` needs no edit; `docs/PRD.md` §3 quotes no entry copy. The byte counts in `AGENTS.md` and `docs/PRD.md` are updated to match. The record space gains this entry — `test/records.js` reads B1..B50.
 
 **Source addendum:** https://github.com/AlastairZeved/Earp-Street-Park/issues/185; chat, 2026-10-18
+
+### B51. The three deploy-side promotion merge commits (#154, #157, #190) are kept for the git record and merged into main, so deploy is again an ancestor of main (issue #192, owner instruction)
+
+**Source:** owner, session chat 2026-12-21, transcribed verbatim: "deploy having 3 merge commits not on main is a problem. Can you open a new issue for it and create a new branch to merge them. I will review and merge once complete." And, choosing between keeping the commits and B31's force-move precedent, transcribed verbatim from the owner's answer: "keep them for the git record". — https://github.com/AlastairZeved/Earp-Street-Park/issues/192
+
+**The record.** `deploy` had diverged from `main` by three merge commits that the merge button created when PRs from `main` into `deploy` were merged: `f86fc76` (#154, 2026-10-09), `adcc563` (#157, 2026-10-10), and `c94f3e0` (#190, 2026-10-18). Each one's tree is byte-identical to its `main` parent, so none of them carries content of its own. They are kept as git's record of what was live and when, and `origin/deploy` is merged into `main` with a merge commit, so `main` changes no file and the next `git push origin main:deploy` fast-forwards. B31's force-move precedent (deploy reset to main's SHA) was offered to the owner as the alternative and was not chosen for these three commits. No `site/` file, hex, token, or UIUX value changes, so `test/tokens.js` needs no assertion rewrite. The record space gains this entry, and `test/records.js` reads B1..B51.
+
+**Source addendum:** https://github.com/AlastairZeved/Earp-Street-Park/issues/192; chat, 2026-12-21
