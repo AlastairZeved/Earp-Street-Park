@@ -1169,3 +1169,13 @@ We raised $43 from the Park Party Palooza and mulched all 4 planters! That's eno
 **The record.** `deploy` had diverged from `main` by three merge commits that the merge button created when PRs from `main` into `deploy` were merged: `f86fc76` (#154, 2026-10-09), `adcc563` (#157, 2026-10-10), and `c94f3e0` (#190, 2026-10-18). Each one's tree is byte-identical to its `main` parent, so none of them carries content of its own. They are kept as git's record of what was live and when, and `origin/deploy` is merged into `main` with a merge commit, so `main` changes no file and the next `git push origin main:deploy` fast-forwards. B31's force-move precedent (deploy reset to main's SHA) was offered to the owner as the alternative and was not chosen for these three commits. No `site/` file, hex, token, or UIUX value changes, so `test/tokens.js` needs no assertion rewrite. The record space gains this entry, and `test/records.js` reads B1..B51.
 
 **Source addendum:** https://github.com/AlastairZeved/Earp-Street-Park/issues/192; chat, 2026-12-21
+
+### B52. B31 stands, except for the three promotion merge commits kept by B51 and the merge that brings them into main, which may reach deploy (issue #192, owner ruling, signed and dated; amends B31)
+
+**Source:** owner, session chat 2026-12-21, transcribed verbatim: "Got it, Let's amend B31 and sign and date it". And the owner's rulings in the same chat, transcribed verbatim from the owner's selected answers: on the amendment's wording, "One-time exception only", which carried the ruling text "B31 stands, except for the three promotion merge commits kept by B51 and the merge that brings them into main, which may reach deploy."; on placement, "New B52 in PR #193 (Recommended)". — https://github.com/AlastairZeved/Earp-Street-Park/issues/192
+
+**Signed:** owner (AlastairZeved), 2026-12-21.
+
+**The record.** B31's text is unchanged and still governs every promotion. The one exception: `f86fc76` (#154), `adcc563` (#157), `c94f3e0` (#190), and the merge that brings them into `main` (PR #193) may reach `deploy` through the `main:deploy` fast-forward push. Earlier in the same chat the owner said "Leave B31 as is", then reversed that with this amendment. No `site/` file, hex, token, or UIUX value changes, so `test/tokens.js` needs no assertion rewrite. The record space gains this entry, and `test/records.js` reads B1..B52.
+
+**Source addendum:** https://github.com/AlastairZeved/Earp-Street-Park/pull/193; chat, 2026-12-21
