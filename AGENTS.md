@@ -100,10 +100,12 @@ repository keeps no `package.json`; the suites use Node stdlib only.
 
 The site publishes only `site/` on Netlify (`netlify.toml`, B39, issue #170)
 from the `deploy` branch (B10, issue #89) — a
-merge to `main` is no longer a publish. `main` remains the working branch;
-B31's title states: “Deploy is main — always; promotion is the `main:deploy`
-push and nothing else; no merge commits ever land on deploy and deploy never
-diverges from main.”
+merge to `main` is no longer a publish. `main` remains the working branch.
+B31: deploy is main, always; promotion is the `main:deploy` push and nothing
+else; deploy never diverges from main. B52 (issue #192) narrows B31's
+merge-commit clause: “Nothing is ever merged into deploy, and no PR is ever opened
+against deploy. Deploy moves only by the main:deploy fast-forward push; merge
+commits already on main travel with it.”
 `.github/workflows/ci.yml` runs both suites on every PR. When `main` is
 deploy-ready, the owner promotes it manually — a fast-forward push:
 
