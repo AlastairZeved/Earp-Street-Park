@@ -21,7 +21,8 @@ whole product, verbatim: "One neighbor is fixing up the Earp Street lot — no
 group, no committee — so the kids who already play here have somewhere worth
 being. Follow the work, see what's next, and share your stories of the lot."
 
-It is one `site/index.html` (1,067,164 bytes), alongside two self-hosted
+It is one `site/index.html` (1,069,028 bytes) and one `site/legal.html`
+(307,774 bytes, the privacy policy, terms and cookie notice; B54), alongside two self-hosted
 Montserrat Alternates font files under `site/fonts/` (B26): no framework, no
 build step, no package manager, no backend of its own, zero JavaScript, zero
 external requests except one form endpoint. Keep it that way — do not
@@ -55,7 +56,8 @@ content at rest; the week and plan sheets are the board's only scroll
 regions (vertical only).
 No JavaScript, no framework, no build step."
 
-One viewport on desktop — no document scroll in any direction. On phone the
+One viewport on desktop — no document scroll, except in a window too short to
+show the whole form, where the page scrolls (B54). On phone the
 page scrolls and the sheets print full-length. Work performed stays visible:
 the week sheet is a dated log of what was done (weeding, planted bushes,
 dug-up planters), not a marketing page.
@@ -91,15 +93,21 @@ dug-up planters), not a marketing page.
    and email optional, story required, "Send" (B4) underneath the story
    field (B37, issue #155), three visible lines with
    a scrollbar beyond (B6), posting to Formspree with a `_gotcha` honeypot.
-   The form is the site's only external request.
+   The form is the site's only external request. A line above the fields says
+   what the note is used for and that pressing Send is consent, and a link
+   beside Send opens `legal.html` (B54).
+8. **Privacy, terms & cookies** (`site/legal.html`, B54) — a separate,
+   scrolling page: three paper sheets on the same fence, one per document.
+   Reached from the link beside Send.
 
 ## §5 What the site is not (observed reality)
 
 No accounts, no comments, no analytics, no tracking, no cookies, no images
 fetched from anywhere (both photographs and both fence tiles are inlined data
 URIs), and no JavaScript. The inline-SVG favicon uses `<link rel="icon">`
-(B14). The form is the only write path, and it goes to a third-party form
-service, not a database. The
+(B14). There is no cookie banner because
+the site stores nothing in the browser (B54). The form is the only write path,
+and it goes to a third-party form service, not a database. The
 security posture is the owner's ruling, not an omission: B16's CSP, B27's
 `font-src 'self'`, and B28's HSTS and `nosniff` headers supersede B1's
 accepted no-security-headers risk. B1's standing caution never to add a

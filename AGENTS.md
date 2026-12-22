@@ -7,7 +7,8 @@ Code, Codex, Cursor, …). Humans should read the governing records instead.
 
 Earp Street Park — the community-engagement website for one neighbor's work
 restoring an abandoned lot. The published site has one `site/index.html`
-(1,067,164 bytes) and two self-hosted font files under `site/fonts/` (B26): a
+(1,069,028 bytes), one `site/legal.html` (307,774 bytes: privacy policy, terms,
+cookie notice; B54), and two self-hosted font files under `site/fonts/` (B26): a
 fixed spatial board styled as a wooden fence, everything on it a physical
 object (paper sheets, tape, photo prints, marker ink). **No frameworks, no
 build step, no package manager, no dependencies, no backend, no JavaScript.**
@@ -59,10 +60,11 @@ repository keeps no `package.json`; the suites use Node stdlib only.
 
 ## Architecture: facts that explain most of `site/index.html`
 
-1. **One logical page, one viewport (desktop).** `body { overflow: hidden }`
-   at >760px; four elements are pinned by percentage as direct children of
+1. **One board, one viewport (desktop).** At >760px the board fills the window
+   and nothing scrolls, except in a window shorter than `--board-floor`, where
+   the page scrolls so the form is never cut off (B54). Four elements are pinned by percentage as direct children of
    `.field`: `.note--stories`, `.note--week`, `.window`, and `.middle-row`.
-   `.note--plan` is pinned inside `.middle-row`. The only scrolling surfaces
+   `.note--plan` is pinned inside `.middle-row`. The only scrolling panels
    on desktop are `#panel-week` and `#panel-plan` (`overflow-y: auto;
    overflow-x: hidden; tabindex="0"`).
    On phone (≤760px, the single breakpoint) the page scrolls and sheets
@@ -95,6 +97,10 @@ repository keeps no `package.json`; the suites use Node stdlib only.
    confirmed the heading remains clear. Do not wire other dormant blocks up to "use"
    them or cite their presence as a feature; unlisted dormant CSS still needs
    an owner instruction.
+8. **`site/legal.html` describes what the site collects (B54).** Changing the
+   form's fields, adding a request, or storing anything in the browser makes
+   that page false, so the same PR updates its copy and its date. It repeats
+   index.html's tokens and fence tiles verbatim; `test/tokens.js` checks them.
 
 ## Shipping discipline (every `site/index.html` change)
 

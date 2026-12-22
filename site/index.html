@@ -70,17 +70,22 @@
     --space-2: 0.75rem;
     --space-3: 1.25rem;
     --needs-row: clamp(240px, 462px - 12vw, 365px);  /* #122 (B25): the bottom row's measured height — the row is now the WHAT WE NEED flier's natural height (the stories sheet swapped into the right pane): 359.6px at 761vw, 303.6 at 850, ~304 at 950, 286.6 at 1050, then a flat ~288–291 band to 1350 (the list re-wraps in discrete steps), dropping to ~235 at 1400 and above (flat to 1920). The clamp is the #76/#102 mechanic re-derived: the window yields at least the row's measured height at every sampled width — rendered photo-to-row air of 6.3px at 761vw, 10.7px at 1350vw, 6.2px at 1920vw, over-reserving 35–61px across the 1050–1440 band where the flat re-wrap steps under the linear preferred term (safe direction: the photo sits a little proud of the row rather than under it). Bounds are agent-derived from the measured re-wrap; they are not an owner ruling. */
+    --board-floor: clamp(650px, 1005px - 32vw, 760px);  /* #196 (B54): the shortest board that still shows the whole stories sheet, which cannot scroll (#56) and grows upward from its bottom pin. Below this height its first fields sat above the window's top edge, where neither mouse nor keyboard could reach them. The value is the sheet's measured height plus 40px (tape overhang, bottom pin, board padding): 717+40 at 761vw, 655+40 at 950vw, 606+40 at 1150vw. Agent-derived; re-measure if the form or its copy changes. */
+  }
+  @media (min-width: 1280px) {
+    :root { --board-floor: 530px; }  /* the sheet's title and labels stop wrapping: 488+40 from 1280vw up */
   }
 
   * { box-sizing: border-box; }
 
   html, body { height: 100%; }
-  /* Desktop is locked to one viewport; phone re-opens document scrolling
-     in the media block below (AGENTS.md fact 1). */
-  html { overflow: hidden; }
+  /* Desktop is one viewport wherever the board fits (AGENTS.md fact 1); a
+     window shorter than --board-floor scrolls instead of cutting the form
+     off (#196, B54). Phone scrolls the whole document. */
+  html { overflow-x: hidden; overflow-y: auto; }
   body {
     margin: 0;
-    overflow: hidden;               /* the board never scrolls — any direction */
+    overflow: visible;              /* the root owns the one scroll a too-short window needs (#196, B54) */
     color: var(--ink);
     font-family: var(--font-body);
     font-size: 16px;
@@ -95,6 +100,7 @@
   .board {
     height: 100vh;
     height: 100dvh;
+    min-height: var(--board-floor);
     display: flex;
     flex-direction: column;
     padding: clamp(0.5rem, 1.4vh, 1rem) clamp(0.75rem, 2vw, 1.75rem) clamp(0.5rem, 1.4vh, 1rem);
@@ -396,6 +402,15 @@
      (#56: never a scroll region). */
   .field-row--send { display: block; }
   .field-row--send button { margin-top: var(--space-2); }
+  /* #196 (B54): the data-use line prints at the point of collection, above
+     the fields so it is read first; the policy link sits beside Send, where
+     it adds no height to a sheet that cannot scroll (#56), and wraps under
+     the button in the narrowest columns. Both join the .smallprint species. */
+  .send-note { margin-top: var(--space-1); }
+  .send-line { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-2); }
+  .send-line .smallprint { flex: 1 1 4.5rem; margin-top: var(--space-2); }
+  .smallprint a { color: inherit; }
+  .smallprint a:focus-visible { outline: 3px solid var(--rust); outline-offset: 1px; }
   label { display: block; font-weight: 400; margin-bottom: var(--space-1); }  /* #22: only headers bold */
   label .optional { font-weight: 400; color: var(--ink-faded); font-size: 0.85rem; }
   input[type="text"],
@@ -832,6 +847,8 @@
     <article class="note note--stories" id="note-stories">
       <h2 class="note-title">Give us a shout!</h2>
       <p class="smallprint">If you see two guys out there working on stuff, come say hi! If not, drop us a message below.</p>
+      <!-- #196 (B54): what the data is for, and consent by pressing Send. -->
+      <p class="smallprint send-note" id="send-note">We only use it to read and write back. Pressing Send is your OK.</p>
       <form method="POST" action="https://formspree.io/f/mbglkalb">
           <!-- #43: honeypot — Formspree's documented pattern. type="text" kept
                (scrapers skip type="hidden"); hidden with CSS instead. -->
@@ -853,8 +870,11 @@
             <label for="story">What's on your mind?</label>
             <div class="field-row--send">
               <textarea id="story" name="story" required></textarea>
-              <!-- STUB:stories-submit — the button label -->
-              <button type="submit">Send</button>
+              <div class="send-line">
+                <!-- STUB:stories-submit — the button label -->
+                <button type="submit" aria-describedby="send-note">Send</button>
+                <p class="smallprint"><a href="legal.html">Privacy, terms, cookies</a></p>
+              </div>
             </div>
           </div>
       </form>

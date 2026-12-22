@@ -112,6 +112,33 @@ for (const hex of ['#ece1c8', '#332c20']) {
 }
 if (failures === 0) pass('the retired scrap-stock colors are absent from the site and UIUX');
 
+// --- [5] legal.html ships the same tokens (B54) --------------------------
+console.log('[5] legal.html tokens, fence tiles, and zero-script claim match index.html');
+{
+  const before = failures;
+  const LEGAL = fs.readFileSync(path.join(ROOT, 'site', 'legal.html'), 'utf8');
+  const legalNoData = LEGAL.replace(/data:[a-z]+\/[a-z0-9.+-]+;base64,[A-Za-z0-9+/=]+/g, 'data:STRIPPED');
+  const legalDark = legalNoData.match(/@media\s*\(prefers-color-scheme:\s*dark\)/);
+  const themes = [['light', light, extractRootBlock(legalNoData, ':root')],
+                  ['dark', dark, legalDark && extractRootBlock(legalNoData, legalDark[0])]];
+  for (const [name, index, legal] of themes) {
+    if (!legal) { fail('could not extract the ' + name + ' :root block from legal.html'); continue; }
+    for (const t of COLOR_TOKENS) {
+      if (!index || legal[t] !== index[t]) fail('legal.html ' + name + ' ' + t + '=' + legal[t] + ' but index.html ships ' + (index && index[t]));
+    }
+  }
+  const tiles = (src) => [...src.matchAll(/--fence-tile:\s*([^;]+;base64,[^;]+);/g)].map((m) => m[1]);
+  if (tiles(HTML).length !== 2 || tiles(LEGAL).join() !== tiles(HTML).join()) fail('legal.html fence tiles differ from index.html');
+  for (const m of legalNoData.matchAll(/#[0-9a-fA-F]{6}\b/g)) {
+    if (!documented.has(m[0].toLowerCase())) fail('legal.html ships ' + m[0] + ' but UIUX.md does not document it');
+  }
+  // The cookie notice tells visitors the site runs no scripts; hold it to that.
+  for (const [name, src] of [['index.html', htmlNoData], ['legal.html', legalNoData]]) {
+    if (/<script\b/i.test(src)) fail(name + ' ships a <script>, but the cookie notice says the site runs none');
+  }
+  if (failures === before) pass('legal.html matches index.html in both themes; neither page ships a script');
+}
+
 console.log('');
 if (failures) {
   console.error('tokens.js: ' + failures + ' failure(s) — UIUX §2 checks or B12 weight-map spot checks disagree with the shipped file. Fix index.html or amend UIUX.md with an owner ruling.');

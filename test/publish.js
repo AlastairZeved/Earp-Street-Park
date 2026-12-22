@@ -10,7 +10,7 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const SITE = path.join(ROOT, 'site');
-const expectedSiteEntries = ['_headers', 'fonts', 'index.html', 'robots.txt', 'sitemap.xml'];
+const expectedSiteEntries = ['_headers', 'fonts', 'index.html', 'legal.html', 'robots.txt', 'sitemap.xml'];
 const expectedFonts = ['MontserratAlternates-400.woff2', 'MontserratAlternates-700.woff2'];
 let failures = 0;
 const fail = (message) => { failures++; console.error('  FAIL ' + message); };
@@ -36,7 +36,7 @@ const siteEntries = fs.readdirSync(SITE).sort();
 if (JSON.stringify(siteEntries) !== JSON.stringify(expectedSiteEntries)) {
   fail('site/ entries must be exactly: ' + expectedSiteEntries.join(', '));
 } else {
-  pass('site/ contains only the five approved public entries');
+  pass('site/ contains only the six approved public entries');
   for (const entry of expectedSiteEntries) {
     const stat = fs.lstatSync(path.join(SITE, entry));
     const validType = entry === 'fonts' ? stat.isDirectory() : stat.isFile();

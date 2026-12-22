@@ -259,8 +259,9 @@ header paragraph."
 
 ## §5 Layout — the board
 
-One spatial board: `body { overflow: hidden }` on desktop — one
-viewport, no document scroll in any direction. `.board` is `100vh/100dvh`; the `.field`
+One spatial board: on desktop, one viewport with no document scroll wherever
+the board fits. `.board` is `100vh/100dvh` with `min-height: var(--board-floor)`
+(§5.4, B54); the `.field`
 children are absolutely pinned by percentage. Position encodes meaning
 (the file's architecture comment describes the board this way): "**left = what happened**
 (What We've Done), **center = the lot as it stands** (one pinned photo, #64)
@@ -332,6 +333,30 @@ hidden, `.snapshot` shown; the lead becomes a real paper sheet with its own
 tape; page-level scrolling with `overflow-x: clip` (horizontal scroll
 forbidden everywhere).
 
+### §5.4 The board floor (B54)
+
+`--board-floor: clamp(650px, 1005px - 32vw, 760px)`, and `530px` from 1280px
+wide up. A desktop window shorter than the floor scrolls the page vertically.
+The stories sheet cannot scroll (#56) and grows upward from its bottom pin, so
+in a short or zoomed window its first fields sat above the window's top edge,
+out of reach of mouse and keyboard. The floor is the sheet's measured height
+plus 40px (tape overhang, bottom pin, board padding); sheet heights: 717px at
+761vw, 655px at 950vw, 606px at 1150vw, 488px from 1280vw. Agent-derived:
+re-measure when the form or its copy changes. Between the floor and about 690px
+of height (about 850px at 1024vw) the sheet overlaps the header flier's lower
+edge.
+
+### §5.5 `legal.html` (B54)
+
+A document, not a board: it scrolls at every width. One 44rem column on the
+fence tile holds the header h1 treatment, then three `.note` sheets (§4.1
+paper, shadow, padding, tape and tilts, verbatim) for the privacy policy, terms
+and cookie notice. Body text is 16px/1.5 at weight 400; `h3` is 1rem bold;
+lead words are `--rust` at weight 400. Tokens and fence tiles repeat
+`index.html`'s, and `test/tokens.js` holds them equal. Links on both pages
+inherit their text color, underlined; focus is the 3px rust outline on paper
+and a 3px text-color outline on the fence, where rust is under 3:1.
+
 ---
 
 ## §6 Interaction
@@ -350,6 +375,10 @@ forbidden everywhere).
   visible lines, scrollbar beyond
   (B6). **Never add a Referrer-Policy of `no-referrer`/`same-origin`** — B1's
   landmine: it gets real submissions marked as spam.
+- **Data use and consent (B54):** a `.smallprint` line above the form says what
+  the note is used for and that pressing Send is consent; the button points to
+  it with `aria-describedby`. The `legal.html` link sits beside Send and wraps
+  below it in the narrowest columns. No checkbox and no cookie banner.
 - **Focus:** scroll panels get `outline: 3px solid var(--rust)` with
   `outline-offset: 2px` on `:focus-visible`; inputs and the textarea use
   `:focus` with a 1px offset, while the button uses `:focus-visible`.
