@@ -112,7 +112,7 @@ for (const hex of ['#ece1c8', '#332c20']) {
 }
 if (failures === 0) pass('the retired scrap-stock colors are absent from the site and UIUX');
 
-// --- [5] legal.html ships the same tokens (B54) --------------------------
+// --- [5] legal.html ships the same tokens (issue #196) --------------------------
 console.log('[5] legal.html tokens, fence tiles, and zero-script claim match index.html');
 {
   const before = failures;
