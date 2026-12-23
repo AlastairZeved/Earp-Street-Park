@@ -7,7 +7,7 @@ Code, Codex, Cursor, …). Humans should read the governing records instead.
 
 Earp Street Park — the community-engagement website for one neighbor's work
 restoring an abandoned lot. The published site has one `site/index.html`
-(1,068,207 bytes), one `site/legal.html` (307,768 bytes: privacy policy, terms,
+(1,068,186 bytes), one `site/legal.html` (307,768 bytes: privacy policy, terms,
 cookie notice; issue #196), and two self-hosted font files under `site/fonts/` (B26): a
 fixed spatial board styled as a wooden fence, everything on it a physical
 object (paper sheets, tape, photo prints, marker ink). **No frameworks, no
